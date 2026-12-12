@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>How to fix Ethereum’s issuance race to zero</title>
+<title>Exploring Ethereum’s issuance curves</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%232a78d6' d='M12 1 5.2 12.4 12 16.6 18.8 12.4Z'/%3E%3Cpath fill='%2386b6ef' d='M12 18.2 5.2 14 12 23 18.8 14Z'/%3E%3C/svg%3E">
 <style>
   .viz-root {
@@ -77,10 +77,6 @@
   .title-row { display: flex; align-items: center; gap: 10px; margin-bottom: 4px; }
   .logo { flex: none; }
   .sub { color: var(--text-secondary); max-width: 68ch; margin: 0 0 12px; }
-  .quote { margin: 10px 0 12px; padding: 2px 0 2px 14px; border-left: 3px solid var(--series-5);
-           color: var(--text-secondary); font-size: 15px; font-style: italic; max-width: 62ch; }
-  .quote cite { display: block; font-style: normal; font-size: 12.5px; color: var(--text-muted); margin-top: 4px; }
-  .quote a { color: inherit; }
   .theme-btn {
     flex: none; border: 1px solid var(--border); background: var(--surface-1); color: var(--text-secondary);
     border-radius: 8px; width: 34px; height: 34px; padding: 0; cursor: pointer;
@@ -170,26 +166,22 @@
             <path d="M12 23 L5.2 13.9 L12 18.3 Z"  fill="#1c5cab"/>
             <path d="M12 23 L12 18.3 L18.8 13.9 Z" fill="#5598e7"/>
           </svg>
-          <h1>How to fix Ethereum’s issuance race to zero</h1>
+          <h1>Exploring Ethereum’s issuance curves</h1>
         </div>
-        <blockquote class="quote">
-          “Full censorship will be extremely difficult because solo stakers exist on Ethereum.”
-          <cite><a href="https://coinedition.com/vitalik-buterin-champions-solo-stakers-at-home-staking-summit/">Vitalik Buterin, Home Staking Summit</a></cite>
-        </blockquote>
         <p class="sub">
-          Solo stakers are the heart of Ethereum: thousands of independent validators, aligned with
-          no company or jurisdiction, are the network’s first and last line of defense for neutrality
-          and censorship resistance. Solo stakers need real income to sustain their operations.
+          I wanted to understand how the share of ETH being staked affects the returns from
+          running a solo validator. What changes if issuance tapers as the amount staked rises?
+          And how would that affect someone who simply holds ETH?
         </p>
         <p class="sub">
-          The goal is simple: <strong>preserve real yield for Ethereum participants, and with it,
-          solo staking</strong>. The gray line is real yield under the current issuance curve; the
-          blue line is the proposed change (EIP-8363). Today staking always beats holding ETH, so
-          ever more ETH gets staked even as returns collapse; past the ~64% mark nobody earns a
-          real profit. EIP-8363 settles staking before the 50% mark, so stakers keep earning real
-          yield while, as a side effect, native ETH is also diluted far less. It need not be the
-          final EIP on this matter; it is one promising approach, but an idea like this probably
-          has to be implemented in the near future to protect the security of Ethereum itself.
+          I compared the current issuance curve with the taper proposed in
+          <a href="https://eips.ethereum.org/EIPS/eip-8363">EIP-8363</a>. Here, <strong>real yield</strong>
+          measures how your share of the total ETH supply changes over a year, after accounting
+          for the selected tax rate. It doesn’t measure the value of ETH in dollars.
+        </p>
+        <p class="sub">
+          Try moving the transition slider from month 0 to month 18. At a given staking level,
+          how does the gap between staking and holding change as the proposal phases in?
         </p>
       </div>
       <button class="theme-btn" id="themeBtn" type="button" aria-label="Toggle light/dark theme">
@@ -208,7 +200,7 @@
           <div class="ctl">
             <label for="supply">Total ETH supply <output id="supplyOut"></output></label>
             <input type="range" id="supply" min="100" max="140" step="0.1" value="120.6">
-            <div class="hint">million ETH · ≈120.6M today</div>
+            <div class="hint">million ETH · 120.6M in the August 2026 example</div>
           </div>
           <div class="ctl">
             <label for="tips">Tips + MEV to proposers <output id="tipsOut"></output></label>
@@ -233,11 +225,11 @@
       <div class="card-head">
         <div>
           <h2>Annual rates across staking participation</h2>
-          <div class="card-sub">Gray: what you keep under today’s rules. Blue: under the proposed EIP-8363 setup. Hover over the chart to read values at any staking rate.</div>
+          <div class="card-sub">Gray shows the current protocol and blue shows EIP-8363. Solid lines represent solo staking and dashed lines represent holding unstaked ETH.</div>
         </div>
         <div class="legend" id="legend"></div>
       </div>
-      <svg id="chart" role="img" aria-label="Line chart of real solo-staker yield versus the share of ETH supply staked, under the current protocol and the proposed EIP-8363. The same values appear in the breakdown under Assumptions."></svg>
+      <svg id="chart" role="img" aria-label="Line chart of real solo-staker yield versus the share of ETH supply staked, under the current protocol and the proposed EIP-8363."></svg>
       <div class="tooltip" id="tooltip"></div>
     </div>
 
@@ -246,65 +238,46 @@
 
 
     <div class="foot">
-      <p><strong>Go deeper.</strong> This page is only an attempt to communicate the amazing work done by brilliant
-      minds on this matter. Start with <a href="https://issuance.wtf/" style="color:inherit">issuance.wtf</a>, the
-      curated hub of the issuance debate, then the expert writeups themselves:
+      <p><strong>Further reading.</strong> For different perspectives on issuance, see
+      <a href="https://issuance.wtf/" style="color:inherit">issuance.wtf</a>,
       <a href="https://notes.ethereum.org/@anderselowsson/MinimumViableIssuance" style="color:inherit">Elowsson’s
       Minimum Viable Issuance</a>,
       <a href="https://eips.ethereum.org/EIPS/eip-8363" style="color:inherit">the EIP-8363 specification</a>,
       <a href="https://pintail.xyz/posts/2026/staking-ratio/" style="color:inherit">pintail’s staking-ratio
       analysis</a>, and
       <a href="https://realbigsean.com/ethereum-issuance" style="color:inherit">realbigsean’s issuance explorer</a>.
-      I highly encourage you to dig through the research yourself, or use AI tools to help unpack the high-level
-      concepts.</p>
-      <p><strong>Model.</strong> Current consensus spec: annual protocol issuance
-      <code>I = 166.32 · √S</code> ETH (S = ETH staked), from <code>BASE_REWARD_FACTOR = 64</code>
-      and 82,181 epochs/yr, so consensus APR = <code>166.32 / √S</code>. A solo staker keeps 100% of
-      consensus rewards plus a pro-rata share of execution-layer tips + MEV (a transfer of existing ETH).
-      Net supply growth <code>π = (I − burn) / supply</code>. Real yields:
-      staker <code>(1 + APR) / (1 + π) − 1</code>; unstaked holder <code>1/(1+π) − 1</code>.</p>
-      <p><strong>EIP-8363 overlay (proposed).</strong> A fraction <code>b = (S / 60.25M)^1.5</code> (capped at 1) of each
-      validator’s consensus rewards is deducted and burned, so net consensus issuance is <code>I·(1−b)</code>, so staking
-      yield from issuance tapers to zero at 50% of supply staked (60.25M ETH). Tips/MEV are unaffected, and the reduced
-      net issuance also lowers supply growth. The transition lever models the spec’s ~18-month phase-in: the effective
-      base reward factor starts doubled (128) at activation and decays linearly to 64, scaling rewards and the burn’s
-      reference uniformly (the spec’s 65-step staircase is approximated continuously). The default shows day one of
-      the transition; drag the months lever to 18 for the permanent regime.</p>
-      <p id="eq-note"><strong>Where does staking settle under each setup?</strong> The shaded zones on the chart are
-      estimates, not protocol constants. A staking market settles where net yield falls to the risk premium stakers
-      demand, called the <em>reservation yield</em> in
-      <a href="https://notes.ethereum.org/@anderselowsson/MinimumViableIssuance" style="color:inherit">Elowsson’s
-      minimum-viable-issuance framework</a>, with the equilibrium yield ultimately set by the lowest-cost staker type
-      (liquid-staking tokens, not solo stakers). <em>Current curve:</em> there is no healthy resting point:
-      <a href="https://pintail.xyz/posts/2026/staking-ratio/" style="color:inherit">Hasu &amp; Konstantopoulos
-      projected 80–100% staked</a> once liquid staking removes the frictions, and past ~64% (the gray zone) after-tax
-      real yield turns negative for every staker, yet holding unstaked stays worse still, so the race continues.
-      <em>EIP-8363:</em> <a href="https://eips.ethereum.org/EIPS/eip-8363" style="color:inherit">its rationale</a>
-      leaves the landing spot to the market but guarantees it sits below 50%, where the taper zeroes issuance yield.
-      Two calibrations of a standard supply curve (yield-elasticity 2) pin it down: anchored at Elowsson’s
-      illustrative point (2% yield at 25M ETH staked) it intersects the permanent curve near <em>25% of supply</em>;
-      anchored at today’s revealed behavior (~40M ETH at ≈2.8% nominal), near <em>24%</em>. Sticky existing stake and
-      risk premiums that fall as staking matures argue for headroom above those points, hence the blue zone at
-      roughly 25–35%. Update these ranges as better estimates emerge.</p>
-      <p><strong>Taxes.</strong> A rough estimate only: the tax rate applies to the full <em>nominal</em> reward at receipt
-      (the common treatment for staking income); the dilution loss is not deductible, which is why tax bites harder than
-      it looks and real yield can go negative at high staking rates. The unstaked holder’s dilution is unrealized, hence
-      untaxed here. Capital gains on later sale, deductions, and wealth taxes are ignored; set the slider to 0% for the
-      protocol-only view.</p>
-      <p><strong>Why isn’t real yield zero at 100% staked?</strong> Issuance alone would give exactly zero: everyone
-      dilutes everyone equally. What remains comes from fee transfers paid by transaction senders: tips/MEV go to
-      stakers, and the burn keeps supply growth below gross issuance. Set tips/MEV and burn to 0 (and tax to 0%) and
-      the line lands at 0.00%.</p>
-      <p><strong>Assumptions.</strong> Perfect uptime, no slashing, average proposer luck; yields are protocol-denominated
-      (share of total ETH supply), independent of ETH’s fiat price. Axis starts at 5% staked; below that,
-      per-validator yields grow without bound. Defaults ≈ mid-Aug 2026: ~40M ETH staked (33.2%) of ~120.6M supply,
-      tips + MEV ≈ 78k ETH/yr, base-fee burn ≈ 12k ETH/yr (30-day annualized). At 0% tax, current-protocol numbers
-      cross-check with
-      <a href="https://realbigsean.com/ethereum-issuance" style="color:inherit">realbigsean.com/ethereum-issuance</a>.
-      Background on the issuance-policy debate (proposed curve reductions, EIP-8363):
-      <a href="https://issuance.wtf/" style="color:inherit">issuance.wtf</a>. The break-even analysis mirrors
-      <a href="https://pintail.xyz/posts/2026/staking-ratio/" style="color:inherit">pintail’s staking-ratio post</a>;
-      its ~64% figure matches this page’s default 40% tax rate.</p>
+      </p>
+      <p><strong>Current curve.</strong> The model uses <code>I = 166.32 · √S</code> for annual issuance,
+      where <code>S</code> is the amount of ETH staked. A solo validator earns consensus rewards
+      plus an average share of tips and MEV. The model assumes perfect uptime, no slashing and
+      no operating costs, so the chart doesn’t show the profit from running a validator.</p>
+      <p><strong>Proposed curve.</strong> In the EIP-8363 scenario, the model burns a fraction
+      <code>b = (S / 60.25M)^1.5</code> of consensus rewards, capped at 100%. At 60.25 million ETH
+      staked, net issuance reaches zero. Tips and MEV remain unchanged. The model approximates the
+      proposed transition by reducing the reward factor linearly from 128 to 64 over 18 months.
+      The slider starts at activation.</p>
+      <p><strong>Real yield.</strong> For each curve, annual supply growth is
+      <code>π = (net issuance − base-fee burn) / supply</code>. A staker’s real yield is
+      <code>(1 + after-tax APR) / (1 + π) − 1</code>. For unstaked ETH, it is <code>1 / (1 + π) − 1</code>.</p>
+      <p id="eq-note"><strong>How should I read the shaded areas?</strong> The gray area shows
+      where a solo staker’s real yield falls below zero under the current curve. Its boundary
+      changes with the assumptions. A negative real yield means the staker’s share of the ETH
+      supply shrinks, even if their ETH balance grows.</p>
+      <p>The blue band marks an illustrative range of 25–35% staked. It includes
+      the August 2026 example of roughly 33% staked. The band stays fixed when you move the sliders. The model takes participation
+      as an input and doesn’t predict how many people would stake under either policy.</p>
+      <p><strong>Tax assumptions.</strong> The model applies the selected rate to nominal staking
+      rewards, with no deduction for dilution. It excludes capital gains, wealth taxes and other
+      deductions. Set the rate to 0% to compare the curves before tax.</p>
+      <p><strong>What happens if all ETH is staked?</strong> With taxes, tips, MEV and base-fee
+      burn set to zero, each staker’s balance grows at the same rate as the total supply.
+      Their share therefore stays constant. Try changing one input at a time to see what moves
+      the lines away from zero.</p>
+      <p><strong>Starting values.</strong> The example uses approximate figures from August 2026.
+      The vertical marker represents 40 million ETH staked out of a default supply of 120.6 million ETH.
+      Annual tips and MEV start at 78,000 ETH and annual base-fee burn at 12,000 ETH.
+      The example uses a 40% tax rate for comparison with
+      <a href="https://pintail.xyz/posts/2026/staking-ratio/" style="color:inherit">pintail’s analysis</a>.</p>
     </div>
   </div>
 </div>
@@ -493,17 +466,17 @@
     var refs = [];
     var todayRate = 100 * TODAY_STAKED_M / state.supply;
     if (todayRate >= X_MIN && todayRate <= X_MAX)
-      refs.push({ r: todayRate, label: "today ≈" + Math.round(todayRate) + "%" });
-    if (SERIES[1].on) {          // EIP-8363: soft band where staking would plausibly settle
+      refs.push({ r: todayRate, label: "40M ETH ≈" + Math.round(todayRate) + "%" });
+    if (SERIES[1].on) {          // EIP-8363: illustrative participation range
       var z0 = 25, z1 = 35;
       el("rect", { x: x(z0), y: M.top, width: x(z1) - x(z0), height: ph,
                    fill: "var(--series-5)", "fill-opacity": 0.11 }, svg);
       var za = el("a", { href: "#eq-note", "class": "ref-link" }, svg);
       var zt = el("text", { x: (x(z0) + x(z1)) / 2, y: M.top + ph - 10,
                             "text-anchor": "middle", "class": "ref-t" }, za);
-      zt.textContent = "EIP-8363 equilibrium: everyone earns real yield";
+      zt.textContent = "25–35% example";
       var ztt = el("title", {}, za);
-      ztt.textContent = "Where staking would settle under EIP-8363; click for the reasoning.";
+      ztt.textContent = "Illustrative participation range. Click for details.";
     }
     if (SERIES[0].on) {          // current protocol: real yield turns negative
       var be = zeroCross("real");
@@ -512,9 +485,9 @@
         var ga = el("a", { href: "#eq-note", "class": "ref-link" }, svg);
         var gt = el("text", { x: (x(be) + M.left + pw) / 2, y: M.top + ph - 10,
                               "text-anchor": "middle", "class": "ref-t" }, ga);
-        gt.textContent = "current issuance: nobody earns real yield";
+        gt.textContent = "Below zero (current)";
         var gtt = el("title", {}, ga);
-        gtt.textContent = "Past break-even, staking loses purchasing power under today’s rules; click for the notes.";
+        gtt.textContent = "The modeled solo staker’s share of ETH declines. Click for details.";
         refs.push({ r: be, label: "break-even " + be.toFixed(0) + "%", css: "--series-1" });
       }
     }

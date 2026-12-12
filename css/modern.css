@@ -154,6 +154,18 @@ a:active {
   box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
 }
 
+.summit-photos {
+  display: grid;
+  gap: 0.5rem;
+  align-items: start;
+}
+@media (min-width: 768px) {
+  .summit-photos {
+    /* Two 4:3 photos and one 3:4 portrait at the same height. */
+    grid-template-columns: 16fr 16fr 9fr;
+  }
+}
+
 /* ---- Small niceties -------------------------------------------------- */
 ::selection {
   background: rgba(12, 84, 33, 0.16);
