@@ -53,9 +53,15 @@ section.resume-section > .my-auto > h2::after {
   background-color: var(--accent);
 }
 
-/* Smooth anchor landing so sections aren't hidden under the top nav on mobile */
+/* Let content set section height, except for the desktop introduction. */
 section.resume-section {
   overflow-wrap: anywhere;
+  min-height: 0;
+  padding-block: 2rem !important;
+}
+@media (min-width: 992px) {
+  section.resume-section { padding-block: 3rem !important; }
+  #about { min-height: 100vh; }
 }
 @media (max-width: 991.98px) {
   section.resume-section { scroll-margin-top: 70px; }
