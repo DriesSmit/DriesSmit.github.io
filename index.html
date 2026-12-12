@@ -7,6 +7,11 @@
   <meta name="description" content="Dr Dries Smit's professional website and CV">
   <meta name="author" content="Dr Dries Smit">
 
+  <link rel="canonical" href="https://driessmit.github.io/">
+  <meta name="theme-color" content="#0c5421">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
   <!-- Favicon -->
   <link rel="icon" type="image/x-icon" href="img/favicon/favicon.ico">
   <!-- Alternative formats for better browser compatibility -->
@@ -20,11 +25,9 @@
   <link href="vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
 
   <!-- Custom fonts for this template -->
-  <link href="https://fonts.googleapis.com/css?family=Saira+Extra+Condensed:100,200,300,400,500,600,700,800,900" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css?family=Open+Sans:300,300i,400,400i,600,600i,700,700i,800,800i" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&amp;family=Saira+Extra+Condensed:wght@500;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&amp;family=Saira+Extra+Condensed:wght@500;700&amp;display=swap" rel="stylesheet">
   <link href="vendor/font-awesome/css/font-awesome.min.css" rel="stylesheet">
-  <link href="vendor/devicons/css/devicons.min.css" rel="stylesheet">
-  <link href="vendor/simple-line-icons/css/simple-line-icons.css" rel="stylesheet">
 
   <!-- Custom styles for this template -->
   <link href="css/resume.min.css" rel="stylesheet">
@@ -34,31 +37,32 @@
 </head>
 
 <body id="page-top">
-  <nav class="navbar navbar-expand-lg navbar-dark bg-primary fixed-top" id="sideNav">
-    <a class="navbar-brand js-scroll-trigger" href="#page-top">
+  <nav class="navbar navbar-expand-lg navbar-dark bg-primary fixed-top" id="sideNav" aria-label="Main">
+    <a class="navbar-brand" href="#page-top" aria-label="Dr Dries Smit, back to top">
+      <span class="d-lg-none">Dr Dries Smit</span>
       <span class="d-none d-lg-block">
-        <img class="img-fluid img-profile rounded-circle mx-auto mb-2" src="img/profile_3.jpg" alt="">
+        <img class="img-fluid img-profile rounded-circle mx-auto mb-2" src="img/profile_3.jpg" width="386" height="395" alt="">
       </span>
     </a>
-    <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+    <button class="navbar-toggler" type="button" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
       <span class="navbar-toggler-icon"></span>
     </button>
     <div class="collapse navbar-collapse" id="navbarSupportedContent">
       <ul class="navbar-nav">
-        <li class="nav-item"><a class="nav-link js-scroll-trigger" href="#about">About</a></li>
-        <li class="nav-item"><a class="nav-link js-scroll-trigger" href="#experience">Experience</a></li>
-        <li class="nav-item"><a class="nav-link js-scroll-trigger" href="#education">Education</a></li>
-        <li class="nav-item"><a class="nav-link js-scroll-trigger" href="#skills-languages">Skills & Languages</a></li>
-        <li class="nav-item"><a class="nav-link js-scroll-trigger" href="#awards">Awards</a></li>
-        <li class="nav-item"><a class="nav-link js-scroll-trigger" href="#publications">Publications</a></li>
-        <li class="nav-item"><a class="nav-link js-scroll-trigger" href="#projects">Projects</a></li>
-        <li class="nav-item"><a class="nav-link js-scroll-trigger" href="#updates">Updates</a></li>
+        <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+        <li class="nav-item"><a class="nav-link" href="#experience">Experience</a></li>
+        <li class="nav-item"><a class="nav-link" href="#education">Education</a></li>
+        <li class="nav-item"><a class="nav-link" href="#skills-languages">Skills & Languages</a></li>
+        <li class="nav-item"><a class="nav-link" href="#awards">Awards</a></li>
+        <li class="nav-item"><a class="nav-link" href="#publications">Publications</a></li>
+        <li class="nav-item"><a class="nav-link" href="#projects">Projects</a></li>
+        <li class="nav-item"><a class="nav-link" href="#updates">Updates</a></li>
       </ul>
     </div>
   </nav>
 
-  <div class="container-fluid p-0">
-    <section class="resume-section p-3 p-lg-5 d-flex d-column" id="about">
+  <main class="container-fluid p-0">
+    <section class="resume-section p-3 p-lg-5 d-flex flex-column" id="about">
       <div class="my-auto">
         <h1 class="mb-0">Dr Dries
           <span class="text-primary">Smit</span>
@@ -66,11 +70,11 @@
         <div class="subheading mb-5">
           Zurich, Switzerland · <a href="mailto:dries.epos@gmail.com">dries.epos@gmail.com</a>
         </div>
-        <p class="mb-5">I am an AI researcher specialising in reinforcement learning, large sequence models and AI safety. My work focuses on applying reinforcement learning to train large sequence models. In the <a href="https://arcprize.org/blog/arc-prize-2026-results-analysis">2026 ARC Prize</a>, I competed with my team at Tufa Labs. We took <strong>1st place</strong> on <a href="https://www.kaggle.com/competitions/arc-prize-2026-arc-agi-3/leaderboard">ARC-AGI-3</a> with a score of 72.56% and took <strong>2nd place</strong> on <a href="https://www.kaggle.com/competitions/arc-prize-2026-arc-agi-2/leaderboard">ARC-AGI-2</a> with 90.00%. Earlier that season, we took <strong>1st place</strong> with our Duck Harness in the <a href="https://arcprize.org/blog/arc-prize-2026-milestone-1">ARC-AGI-3 Milestone 1 competition</a>. The year before, I took <strong>1st place</strong> in the <a href="https://medium.com/@dries.epos/1st-place-in-the-arc-agi-3-agent-preview-competition-49263f6287db">ARC-AGI-3 Agent Preview</a> and took <strong>3rd place</strong> on <a href="https://x.com/arcprize/status/1997010070585201068">ARC-AGI-2</a>. Earlier, I led the team behind <a href="https://x.com/DriesSmit1/status/1845345613610672311" target="_blank"><strong>Laila</strong></a>, a fine-tuned version of Llama 3.1 (405B, 70B, and 8B) that assists biologists by interfacing with real lab equipment.</p>
+        <p class="mb-5">I am an AI researcher specialising in reinforcement learning, large sequence models and AI safety. My work focuses on applying reinforcement learning to train large sequence models. In the <a href="https://arcprize.org/blog/arc-prize-2026-results-analysis">2026 ARC Prize</a>, I competed with my team at Tufa Labs. We took <strong>1st place</strong> on <a href="https://www.kaggle.com/competitions/arc-prize-2026-arc-agi-3/leaderboard">ARC-AGI-3</a> with a score of 72.56% and took <strong>2nd place</strong> on <a href="https://www.kaggle.com/competitions/arc-prize-2026-arc-agi-2/leaderboard">ARC-AGI-2</a> with 90.00%. Earlier that season, we took <strong>1st place</strong> with our Duck Harness in the <a href="https://arcprize.org/blog/arc-prize-2026-milestone-1">ARC-AGI-3 Milestone 1 competition</a>. The year before, I took <strong>1st place</strong> in the <a href="https://medium.com/@dries.epos/1st-place-in-the-arc-agi-3-agent-preview-competition-49263f6287db">ARC-AGI-3 Agent Preview</a> and took <strong>3rd place</strong> on <a href="https://x.com/arcprize/status/1997010070585201068">ARC-AGI-2</a>. Earlier, I led the team behind <a href="https://x.com/DriesSmit1/status/1845345613610672311" target="_blank" rel="noopener"><strong>Laila</strong></a>, a fine-tuned version of Llama 3.1 (405B, 70B, and 8B) that assists biologists by interfacing with real lab equipment.</p>
 
         <ul class="list-inline list-social-icons mb-0">
           <li class="list-inline-item">
-            <a href="https://scholar.google.com/citations?user=lNz2ENAAAAAJ&hl=en">
+            <a href="https://scholar.google.com/citations?user=lNz2ENAAAAAJ&hl=en" aria-label="Google Scholar">
               <span class="fa-stack fa-lg">
                 <i class="fa fa-circle fa-stack-2x"></i>
                 <i class="fa fa-graduation-cap fa-stack-1x fa-inverse"></i>
@@ -78,7 +82,7 @@
             </a>
           </li>
           <li class="list-inline-item">
-            <a href="https://medium.com/@dries.epos">
+            <a href="https://medium.com/@dries.epos" aria-label="Medium">
               <span class="fa-stack fa-lg">
                 <i class="fa fa-circle fa-stack-2x"></i>
                 <i class="fa fa-medium fa-stack-1x fa-inverse"></i>
@@ -86,7 +90,7 @@
             </a>
           </li>
           <li class="list-inline-item">
-            <a href="https://x.com/DriesSmit1">
+            <a href="https://x.com/DriesSmit1" aria-label="X (Twitter)">
               <span class="fa-stack fa-lg">
                 <i class="fa fa-circle fa-stack-2x"></i>
                 <i class="fa fa-twitter fa-stack-1x fa-inverse"></i>
@@ -94,7 +98,7 @@
             </a>
           </li>
           <li class="list-inline-item">
-            <a href="https://www.linkedin.com/in/andries-petrus-smit/">
+            <a href="https://www.linkedin.com/in/andries-petrus-smit/" aria-label="LinkedIn">
               <span class="fa-stack fa-lg">
                 <i class="fa fa-circle fa-stack-2x"></i>
                 <i class="fa fa-linkedin fa-stack-1x fa-inverse"></i>
@@ -102,7 +106,7 @@
             </a>
           </li>
           <li class="list-inline-item">
-            <a href="https://github.com/DriesSmit">
+            <a href="https://github.com/DriesSmit" aria-label="GitHub">
               <span class="fa-stack fa-lg">
                 <i class="fa fa-circle fa-stack-2x"></i>
                 <i class="fa fa-github fa-stack-1x fa-inverse"></i>
@@ -110,7 +114,7 @@
             </a>
           </li>
           <li class="list-inline-item">
-            <a href="https://leetcode.com/u/DriesSmit/">
+            <a href="https://leetcode.com/u/DriesSmit/" aria-label="LeetCode">
               <span class="fa-stack fa-lg">
                 <i class="fa fa-circle fa-stack-2x"></i>
                 <i class="fa fa-code fa-stack-1x fa-inverse"></i>
@@ -141,7 +145,7 @@
           <div class="resume-content mr-auto">
             <h3 class="mb-0">Research Scientist</h3>
             <div class="subheading mb-3">InstaDeep™, Global</div>
-            <p>I helped design a high-performance multi-agent reinforcement learning framework, <strong><a href="https://github.com/instadeepai/Mava/tree/develop" target="_blank">Mava</a></strong>. I also led the team behind <strong><a href="https://x.com/DriesSmit1/status/1845345613610672311" target="_blank">Laila</a></strong>, a fine-tuned version of Llama 3.1 designed to assist biologists by interfacing with real lab equipment. Additionally, I led a team in developing an assistant that autonomously experiments with internal repositories to discover code improvements, optimising for downstream performance metrics.</p>
+            <p>I helped design a high-performance multi-agent reinforcement learning framework, <strong><a href="https://github.com/instadeepai/Mava/tree/develop" target="_blank" rel="noopener">Mava</a></strong>. I also led the team behind <strong><a href="https://x.com/DriesSmit1/status/1845345613610672311" target="_blank" rel="noopener">Laila</a></strong>, a fine-tuned version of Llama 3.1 designed to assist biologists by interfacing with real lab equipment. Additionally, I led a team in developing an assistant that autonomously experiments with internal repositories to discover code improvements, optimising for downstream performance metrics.</p>
 
           </div>
           <div class="resume-date text-md-right">
@@ -238,8 +242,8 @@
           <li>Achieved <strong>1st place</strong> out of 4,923 teams on <a href="https://www.kaggle.com/competitions/arc-prize-2026-arc-agi-3/leaderboard">ARC-AGI-3</a> (72.56%) with my team at Tufa Labs in ARC Prize 2026. <a href="https://arcprize.org/blog/arc-prize-2026-results-analysis" target="_blank" rel="noopener">Official results</a></li>
           <li>Achieved <strong>2nd place</strong> out of 3,543 teams on <a href="https://www.kaggle.com/competitions/arc-prize-2026-arc-agi-2/leaderboard">ARC-AGI-2</a> (90.00%) with my team at Tufa Labs in ARC Prize 2026. <a href="https://arcprize.org/blog/arc-prize-2026-results-analysis" target="_blank" rel="noopener">Official results</a></li>
           <li>Achieved <strong>1st place</strong> in the <a href="https://arcprize.org/blog/arc-prize-2026-milestone-1">ARC-AGI-3 Milestone 1 competition</a> with my team at Tufa Labs for our Duck Harness (2026).</li>
-          <li>Achieved <strong>1st place</strong> globally in the ARC-AGI-3 Agent Preview Competition (2025) - <a href="https://x.com/DriesSmit1/status/1957888511065063714" target="_blank">Details</a> | <a href="https://medium.com/@dries.epos/1st-place-in-the-arc-agi-3-agent-preview-competition-49263f6287db" target="_blank">Blog Post</a></li>
-          <li>Achieved <strong>3rd place</strong> globally in the ARC-AGI-2 Competition (2025) - <a href="https://x.com/arcprize/status/1997010070585201068" target="_blank">Details</a> </li>
+          <li>Achieved <strong>1st place</strong> globally in the ARC-AGI-3 Agent Preview Competition (2025) - <a href="https://x.com/DriesSmit1/status/1957888511065063714" target="_blank" rel="noopener">Details</a> | <a href="https://medium.com/@dries.epos/1st-place-in-the-arc-agi-3-agent-preview-competition-49263f6287db" target="_blank" rel="noopener">Blog Post</a></li>
+          <li>Achieved <strong>3rd place</strong> globally in the ARC-AGI-2 Competition (2025) - <a href="https://x.com/arcprize/status/1997010070585201068" target="_blank" rel="noopener">Details</a> </li>
           <li><strong>Cum Laude</strong> award for Master's in Electrical and Electronic Engineering</li>
           <li>4 x <strong>Cum Laude</strong> award for Bachelor's in Electrical and Electronic Engineering</li>
           <li>Golden Key Membership for academic achievements in the top 15% of undergraduate students</li>
@@ -301,46 +305,26 @@
           <p>While following Ethereum’s <a href="https://leanroadmap.org" target="_blank" rel="noopener">lean Ethereum</a> roadmap, I became curious about how changes to ETH issuance might affect solo stakers and people who hold ETH without staking. I built an <a href="eth-issuance/" target="_blank" rel="noopener">interactive explorer</a> to compare the current issuance curve with one proposed alternative, EIP-8363, under different assumptions.</p>
         </div>
 
-        <div style="margin-bottom: 200px;"></div>
-
         <div>
           <h3>AutoGrader</h3>
           <p>For my final six months of undergraduate engineering studies, I developed a test grading system for the Applied Mathematics Department to replace the costly, custom multiple-choice templates. This system automatically detects handwritten student numbers, surnames, numeric responses, and multiple-choice answers, relying on a core data-driven machine learning pipeline. The most challenging aspect of this project was setting up a scalable and robust data pipeline. It needed to be resilient to human error, which can significantly impact model performance, while also being scalable enough to handle the entire university's workload. I received the Magnum Cum Laude award for this work, and the system was adopted by the department and later by the entire university. Over the years, I have continued improving the system over multiple versions:</p>
-          <p><strong>Version 1 (2016-2017):</strong> Focused on using a <a href="https://en.wikipedia.org/wiki/Radon_transform" target="_blank">radon transform</a> to locate the answer sheet template. Probabilistic graphical models (PGMs) were used to interpret filled-in bubbles, and a CNN identified digits. <a href="pdf/Skripsie.pdf">Read the report</a> and learn more about <a href="https://medium.com/data-science/introduction-to-probabilistic-graphical-models-b8e0bf459812" target="_blank">PGMs</a>.</p>
+          <p><strong>Version 1 (2016-2017):</strong> Focused on using a <a href="https://en.wikipedia.org/wiki/Radon_transform" target="_blank" rel="noopener">radon transform</a> to locate the answer sheet template. Probabilistic graphical models (PGMs) were used to interpret filled-in bubbles, and a CNN identified digits. <a href="pdf/Skripsie.pdf">Read the report</a> and learn more about <a href="https://medium.com/data-science/introduction-to-probabilistic-graphical-models-b8e0bf459812" target="_blank" rel="noopener">PGMs</a>.</p>
           <p><strong>Version 2 (2018-2019):</strong> A website was developed, allowing lecturers to upload tests and automatically grade them. However, manual checks were still necessary for uncertain cases.</p>
-          <p><strong>Version 3 (2020-2023):</strong> A complete overhaul introduced <a href="https://blog.beaconstac.com/2022/07/comprehensive-guide-to-qr-code/" target="_blank">QR codes</a> for accurate positioning and a CNN-Transformer architecture for interpreting handwritten answers. The system continuously learns from lecturer corrections, improving its accuracy over time. The AutoGrade website is available <a href="https://autograde.ngrok.io" target="_blank">here</a>.</p>
+          <p><strong>Version 3 (2020-2023):</strong> A complete overhaul introduced <a href="https://blog.beaconstac.com/2022/07/comprehensive-guide-to-qr-code/" target="_blank" rel="noopener">QR codes</a> for accurate positioning and a CNN-Transformer architecture for interpreting handwritten answers. The system continuously learns from lecturer corrections, improving its accuracy over time. The AutoGrade website is available <a href="https://autograde.ngrok.io" target="_blank" rel="noopener">here</a>.</p>
           <p><strong>Version 4 (2024):</strong> The AutoGrader system has now been adopted by the entire University, marking a significant milestone in its development and implementation. Ongoing work is focused on incorporating new capabilities using the latest open-source foundational vision models, further enhancing the system's accuracy and versatility.</p>
-          <div class="d-flex justify-content-center">
-            <div class="col-md-6 d-flex justify-content-center align-items-center">
-              <img src="img/autograde.png" alt="Home" width="180%">
-            </div>
-          </div>
+          <img class="project-media" src="img/autograde.png" alt="AutoGrade marking interface" width="1554" height="471" loading="lazy">
         </div>
-
-        <div style="margin-bottom: 200px;"></div>
 
         <div>
           <h3>Curious Agents</h3>
           <p>A project series exploring curiosity-driven reinforcement learning methods. The series focuses on building RL agents without explicit reward functions:</p>
-          <p><strong>Curious Agents: An Introduction:</strong> In <a href="https://medium.com/@dries.epos/curious-agents-ebfee02ef024" target="_blank">the first blog post</a>, I provide background motivation for curiosity-based exploration in RL.</p>
-          <p><strong>Curious Agents II: Solving MountainCar without Rewards:</strong> <a href="https://medium.com/@dries.epos/curious-agents-ii-solving-mountaincar-without-rewards-c49ae2177819" target="_blank">This post</a> demonstrates training an agent to solve MountainCar without providing external rewards.</p>
-          <div class="d-flex justify-content-center">
-            <div class="col-md-6 d-flex justify-content-center align-items-center">
-              <img src="img/mountain_car.gif" alt="Home" width="80%">
-            </div>
-          </div>
-          <p><strong>Curious Agents III: BYOL-Explore:</strong> <a href="https://medium.com/@dries.epos/curious-agents-iii-byol-explore-93f34fa6146a" target="_blank">Next</a> in the series, I implement DeepMind's <a href="https://arxiv.org/abs/2206.08332" target="_blank">BYOL-Explore</a> and demonstrate its effectiveness on JAX-based environments.</p>
-          <div class="d-flex justify-content-center">
-            <div class="col-md-6 d-flex justify-content-center align-items-center">
-              <img src="img/maze.gif" alt="Home" width="100%">
-            </div>
-          </div>
-          <p><strong>Curious Agents IV: BYOL-Hindsight:</strong> The <a href="https://medium.com/@dries.epos/curious-agents-iv-byol-hindsight-318c559175f0" target="_blank">latest post</a> discusses <a href="https://arxiv.org/abs/2211.10515" target="_blank">BYOL-Hindsight</a>, which addresses limitations in previous curiosity-based algorithms. I tested the algorithm in a custom 2D Minecraft-like environment.</p>
-          <div class="d-flex justify-content-center">
-            <div class="col-md-6 d-flex justify-content-center align-items-center">
-              <img src="img/minecraft.gif" alt="Home" width="80%">
-            </div>
-          </div>
+          <p><strong>Curious Agents: An Introduction:</strong> In <a href="https://medium.com/@dries.epos/curious-agents-ebfee02ef024" target="_blank" rel="noopener">the first blog post</a>, I provide background motivation for curiosity-based exploration in RL.</p>
+          <p><strong>Curious Agents II: Solving MountainCar without Rewards:</strong> <a href="https://medium.com/@dries.epos/curious-agents-ii-solving-mountaincar-without-rewards-c49ae2177819" target="_blank" rel="noopener">This post</a> demonstrates training an agent to solve MountainCar without providing external rewards.</p>
+          <img class="project-media" src="img/mountain_car.gif" alt="An agent building momentum to climb the hill in MountainCar" width="600" height="500" loading="lazy">
+          <p><strong>Curious Agents III: BYOL-Explore:</strong> <a href="https://medium.com/@dries.epos/curious-agents-iii-byol-explore-93f34fa6146a" target="_blank" rel="noopener">Next</a> in the series, I implement DeepMind's <a href="https://arxiv.org/abs/2206.08332" target="_blank" rel="noopener">BYOL-Explore</a> and demonstrate its effectiveness on JAX-based environments.</p>
+          <img class="project-media" src="img/maze.gif" alt="A BYOL-Explore agent exploring a maze" width="1000" height="1000" loading="lazy">
+          <p><strong>Curious Agents IV: BYOL-Hindsight:</strong> The <a href="https://medium.com/@dries.epos/curious-agents-iv-byol-hindsight-318c559175f0" target="_blank" rel="noopener">latest post</a> discusses <a href="https://arxiv.org/abs/2211.10515" target="_blank" rel="noopener">BYOL-Hindsight</a>, which addresses limitations in previous curiosity-based algorithms. I tested the algorithm in a custom 2D Minecraft-like environment.</p>
+          <img class="project-media" src="img/minecraft.gif" alt="A BYOL-Hindsight agent exploring a 2D world" width="1000" height="1000" loading="lazy">
         </div>
       </div>
     </section>
@@ -368,7 +352,7 @@
             <strong>2024-07-21:</strong> Attended <strong>ICML 2024</strong> in <strong>Vienna, Austria</strong>, presenting our work on multi-agent debate, offline RL for generative design, and offline multi-agent reinforcement learning (main authors could not attend).
             <div class="d-flex flex-wrap justify-content-center mt-2 mb-4">
               <div style="width: 32%; aspect-ratio: 4/3; margin-bottom: 10px; overflow: hidden; margin-right: 1%;">
-                <img src="img/conferences/2024_icml_1.jpeg" alt="ICML 2024 Image 2" class="img-fluid" style="width: 100%; height: 100%; object-fit: cover; object-position: center 45%;">
+                <img loading="lazy" src="img/conferences/2024_icml_1.jpeg" alt="ICML 2024 Image 2" class="img-fluid" style="width: 100%; height: 100%; object-fit: cover; object-position: center 45%;">
               </div>
             </div>
           </li>
@@ -377,13 +361,13 @@
             <strong>2023-12-10:</strong> Attended <strong>NeurIPS 2023</strong> in <strong>New Orleans, Louisiana, USA</strong>, presenting our work on multi-agent debate and offline RL for generative design.
             <div class="d-flex flex-wrap justify-content-center mt-2 mb-4">
               <div style="width: 32%; aspect-ratio: 4/3; margin-bottom: 10px; overflow: hidden; margin-right: 1%;">
-                <img src="img/conferences/2023_neurips_1.jpeg" alt="NeurIPS 2023 Image 1" class="img-fluid" style="width: 100%; height: 100%; object-fit: cover; object-position: center 10%;">
+                <img loading="lazy" src="img/conferences/2023_neurips_1.jpeg" alt="NeurIPS 2023 Image 1" class="img-fluid" style="width: 100%; height: 100%; object-fit: cover; object-position: center 10%;">
               </div>
               <div style="width: 32%; aspect-ratio: 4/3; margin-bottom: 10px; overflow: hidden; margin-right: 1%;">
-                <img src="img/conferences/2023_neurips_2.jpeg" alt="NeurIPS 2023 Image 2" class="img-fluid" style="width: 100%; height: 100%; object-fit: cover; object-position: center 50%;">
+                <img loading="lazy" src="img/conferences/2023_neurips_2.jpeg" alt="NeurIPS 2023 Image 2" class="img-fluid" style="width: 100%; height: 100%; object-fit: cover; object-position: center 50%;">
               </div>
               <div style="width: 32%; aspect-ratio: 4/3; margin-bottom: 10px; overflow: hidden;">
-                <img src="img/conferences/2023_neurips_3.jpeg" alt="NeurIPS 2023 Image 3" class="img-fluid" style="width: 100%; height: 100%; object-fit: cover; object-position: center 40%;">
+                <img loading="lazy" src="img/conferences/2023_neurips_3.jpeg" alt="NeurIPS 2023 Image 3" class="img-fluid" style="width: 100%; height: 100%; object-fit: cover; object-position: center 40%;">
               </div>
             </div>
           </li>
@@ -392,10 +376,10 @@
             <strong>2022-12-12:</strong> Attended <strong>IndabaX</strong> in <strong>Pretoria, South Africa</strong>, presenting my PhD work on scaling simulated robotic soccer.
             <div class="d-flex flex-wrap justify-content-center mt-2 mb-4">
               <div style="width: 32%; aspect-ratio: 4/3; margin-bottom: 10px; overflow: hidden; margin-right: 1%;">
-                <img src="img/conferences/2022_indabax_2.jpeg" alt="IndabaX 2022 Image 2" class="img-fluid" style="width: 100%; height: 100%; object-fit: cover; object-position: center 40%;">
+                <img loading="lazy" src="img/conferences/2022_indabax_2.jpeg" alt="IndabaX 2022 Image 2" class="img-fluid" style="width: 100%; height: 100%; object-fit: cover; object-position: center 40%;">
               </div>
               <div style="width: 32%; aspect-ratio: 4/3; margin-bottom: 10px; overflow: hidden;">
-                <img src="img/conferences/2022_indabax_3.jpeg" alt="IndabaX 2022 Image 3" class="img-fluid" style="width: 100%; height: 100%; object-fit: cover; object-position: center 40%;">
+                <img loading="lazy" src="img/conferences/2022_indabax_3.jpeg" alt="IndabaX 2022 Image 3" class="img-fluid" style="width: 100%; height: 100%; object-fit: cover; object-position: center 40%;">
               </div>
             </div>
           </li>
@@ -404,7 +388,7 @@
             <strong>2022-10-19:</strong> Attended a company retreat in <strong>Turkey, Istanbul</strong>.
             <div class="d-flex flex-wrap justify-content-center mt-2 mb-4">
               <div style="width: 32%; aspect-ratio: 4/3; margin-bottom: 10px; overflow: hidden;">
-                <img src="img/turkey.jpg" alt="Company retreat in Turkey" class="img-fluid" style="width: 100%; height: 100%; object-fit: cover; object-position: center center;">
+                <img loading="lazy" src="img/turkey.jpg" alt="Company retreat in Turkey" class="img-fluid" style="width: 100%; height: 100%; object-fit: cover; object-position: center center;">
               </div>
             </div>
           </li>
@@ -415,17 +399,7 @@
         </ul>
       </div>
     </section>
-    </section>
-
-  <!-- Bootstrap core JavaScript -->
-  <script src="vendor/jquery/jquery.min.js"></script>
-  <script src="vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
-
-  <!-- Plugin JavaScript -->
-  <script src="vendor/jquery-easing/jquery.easing.min.js"></script>
-
-  <!-- Custom scripts for this template -->
+  </main>
   <script src="js/resume.min.js"></script>
 </body>
-
 </html>

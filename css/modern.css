@@ -55,7 +55,27 @@ section.resume-section > .my-auto > h2::after {
 
 /* Smooth anchor landing so sections aren't hidden under the top nav on mobile */
 section.resume-section {
-  scroll-margin-top: 70px;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 991.98px) {
+  section.resume-section { scroll-margin-top: 70px; }
+  h2 { font-size: clamp(1.75rem, 7vw, 3.5rem); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; }
+}
+#sideNav {
+  max-height: 100vh;
+  max-height: 100dvh;
+  overflow-y: auto;
+}
+#sideNav :focus-visible { outline-color: white; }
+#sideNav .navbar-nav .nav-item .nav-link.active {
+  background: rgba(255, 255, 255, 0.17);
+  color: white;
 }
 
 /* ---- Sidebar navigation ---------------------------------------------- */
@@ -128,12 +148,12 @@ a:active {
 /* A green accent bar slides in on hover for a subtle sense of interactivity */
 .resume-item .resume-content {
   border-left: 3px solid transparent;
-  padding-left: 0;
-  transition: border-color 0.25s ease, padding-left 0.25s ease;
+  min-width: 0;
+  padding-left: 0.9rem;
+  transition: border-color 0.25s ease;
 }
 .resume-item:hover .resume-content {
   border-left-color: var(--accent);
-  padding-left: 0.9rem;
 }
 
 /* ---- Lists ----------------------------------------------------------- */
@@ -154,6 +174,18 @@ a:active {
   box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
 }
 
+#projects > .my-auto > div + div {
+  margin-top: clamp(3rem, 7vw, 6rem);
+}
+.project-media {
+  display: block;
+  width: 100%;
+  max-width: 28rem;
+  height: auto;
+  margin: 1.5rem auto;
+}
+.project-media[src$=".png"] { max-width: 60rem; }
+
 .summit-photos {
   display: grid;
   gap: 0.5rem;
@@ -164,6 +196,15 @@ a:active {
     /* Two 4:3 photos and one 3:4 portrait at the same height. */
     grid-template-columns: 16fr 16fr 9fr;
   }
+}
+
+@media (max-width: 575.98px) {
+  .resume-section ul:not(.list-unstyled):not(.list-inline) { padding-left: 1.25rem; }
+  #updates .d-flex > div[style*="aspect-ratio"] {
+    width: 100% !important;
+    margin-right: 0 !important;
+  }
+  #sideNav .navbar-toggler { min-height: 44px; }
 }
 
 /* ---- Small niceties -------------------------------------------------- */
